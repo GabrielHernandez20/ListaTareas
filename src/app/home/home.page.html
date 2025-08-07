@@ -1,0 +1,28 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Lista de Tareas</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <ion-item>
+    <ion-input [(ngModel)]="nuevaTarea" placeholder="Escribe una nueva tarea"></ion-input>
+    <ion-button (click)="agregarTarea()" expand="block">Agregar</ion-button>
+  </ion-item>
+
+  <ion-list>
+    <ion-item *ngFor="let tarea of tareas; let i = index">
+      <ion-label [class.completada]="tarea.completada">
+        {{ tarea.descripcion }}
+      </ion-label>
+      <ion-button fill="clear" color="success" (click)="marcarComoCompletada(i)">
+        ✔
+      </ion-button>
+      <ion-button fill="clear" color="danger" (click)="eliminarTarea(i)">
+        🗑
+      </ion-button>
+    </ion-item>
+  </ion-list>
+
+</ion-content>
